@@ -38,7 +38,7 @@ def get_all_matches():
     connection = sqlite3.connect(DATABASE)
     cursor = connection.cursor()
 
-    matches = cursor.execute("SELECT match_id, home_team_id, away_team_id, home_score, away_score, match_date, match_location FROM tbl_match").fetchall()
+    matches = cursor.execute("SELECT match_id, match_date, match_location, home_team_id, home_score, away_team_id, away_score FROM tbl_match ORDER BY match_date").fetchall()
     connection.close()
     return matches
 
@@ -70,6 +70,7 @@ def show_player_teams(player_id):
                            """, (player_id,)).fetchall()
     connection.close()
     return teams
+
 
 def show_player_matches_info(player_id):
     connection = sqlite3.connect(DATABASE)

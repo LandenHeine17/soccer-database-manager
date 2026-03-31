@@ -6,7 +6,34 @@ from database.delete_info import *
 class MatchShowFrame(tk.Frame):
     def __init__(self, parent):
         super().__init__(parent)
-        tk.Label(self, text="Match Stats").pack()
+
+        # wrapper
+        self.wrapper = tk.Frame(self); self.wrapper.pack(expand=True)
+
+        #title
+        tk.Label(self.wrapper, text="Match Stats", font=("Arial", 24)).pack()
+
+        columns = ["ID", "Date", "Location", "Home Team", "Home Score", "Away Team", "Away Score"]
+        self.table = ttk.Treeview(self.wrapper, columns=columns, show="headings"); self.table.pack(fill="both", expand=True)
+        column_widths = {
+            "ID": 15,
+            "Date": 100,
+            "Location": 120,
+            "Home Team": 90,
+            "Home Score": 90,
+            "Away Team": 90,
+            "Away Score": 90
+        }
+
+        for col in columns:
+            self.table.heading(col, text=col)
+            self.table.column(col, width=column_widths[col])
+        
+        match_info = get_all_matches()
+        
+        for row in match_info:
+            self.table.insert("", "end", values=row)
+
 
 class PlayerShowFrame(tk.Frame):
     def __init__(self, parent):
